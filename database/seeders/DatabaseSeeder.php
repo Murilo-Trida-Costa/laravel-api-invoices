@@ -2,24 +2,28 @@
 
 namespace Database\Seeders;
 
+use App\Models\Invoice;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
+//Classe responsavel por salvar os dados falsos no banco de dados
 class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
 
     /**
-     * Seed the application's database.
+     * Função que joga as informações falsas no banco de dados
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        //Criando os dados falso utilizando as factorys
+        User::factory(15)->create();
+        Invoice::factory(40)->create();
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        // User::factory()->create([
+        //     'name' => 'Test User',
+        //     'email' => 'test@example.com',
+        // ]);
     }
 }
