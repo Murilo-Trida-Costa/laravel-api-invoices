@@ -22,9 +22,15 @@ Route::get('/users/{id}', [UserController::class, 'show']);
 //Pegando todos os invoides
 Route::get('/invoices', [InvoiceController::class, 'index']);
 
-//Pegando invoices um usuário
+//Pegando apenas um invice
 Route::get('/invoices/{id}', [InvoiceController::class, 'show']);
 
 //Criando o registro do invoice
 Route::post('/invoices', [InvoiceController::class, 'store']);
+
+//Atualizando o invoice o invoices
+Route::put('/invoices/{id}', [InvoiceController::class, 'update']);
+
+//Apagando o invoice o invoices
+Route::delete('/invoices/{id}', [InvoiceController::class, 'destroy']);
 

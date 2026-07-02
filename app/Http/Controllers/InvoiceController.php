@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Resources\InvoiceResources;
 use App\HttpResponse;
 use App\Models\Invoice;
+use Illuminate\Auth\Events\Validated;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 
@@ -60,7 +61,7 @@ class InvoiceController extends Controller
     public function show(string $id)
     {
         //Retornando um invoice e passando pelo filtro do resuerces
-        return new InvoiceResources(Invoice::with('user')->get());
+        return new InvoiceResources(Invoice::find($id));
     }
 
     /**
@@ -68,7 +69,42 @@ class InvoiceController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        //Validando os dados da requisição
+        $validator = Validator::make($request->all(), [
+            'user_id' => 'required',
+            'type' => 'required|max:1',
+            'paid' => 'required|numeric|between:0,1',
+            'value' => 'required|numeric',
+            'payment_date' => 'nullable|date_format:Y-m-d H:i:s'
+        ]);
+
+        //Lança um erro caso a validação esteja errada
+        if($validator->fails()){
+            return $this->error('Falha na validação', 422, $validator->errors());
+        }
+
+        //Pegando todos os valores da validaçaõ
+        $validated = $validator->validated();
+
+        //Pegando o registro antigo no banco de dados
+        $invoice = Invoice::find($id);
+
+        //Atualizando os dados
+        $updated =  $invoice->update([
+            'user_id' => $validated['user_id'],
+            'type' => $validated['type'],
+            'paid' => $validated['paid'],
+            'value' => $validated['value'],
+            'payment_date' => $validated['paid'] ? $validated['payment_date'] : null
+        ]);
+
+        //Se o update não foi atualizado
+        if(!$updated){
+            return $this->resonse("Não foi possivel realizar a atualização do Invoice", 400);
+        }
+
+        //Retorna o registro atualizado com a formatação padão de sucesso
+        return $this->resonse("Invoice atualizado", 200, new InvoiceResources($invoice->load('user')));
     }
 
     /**
@@ -76,6 +112,20 @@ class InvoiceController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        //Recupera o registro do banco de dados
+        $invoice = Invoice::find($id);
+
+        //Deleta o invoice
+        $deleted = $invoice->delete();
+
+        //Se o registro não foi apadado 
+        if(!$deleted){
+
+            //Retorna um Json com formatação padão para erro
+            return $this->error("Não foi possivel deletar o invoice", 400);
+        }
+
+        //Retorna um Json com formatação padão para sucesso
+        return $this->resonse('Invoice apagado com sucesso', 200);
     }
 }
