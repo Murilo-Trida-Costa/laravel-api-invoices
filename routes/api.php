@@ -24,3 +24,7 @@ Route::get('/invoices', [InvoiceController::class, 'index']);
 
 //Pegando invoices um usuário
 Route::get('/invoices/{id}', [InvoiceController::class, 'show']);
+
+//Criando o registro do invoice
+Route::post('/invoices', [InvoiceController::class, 'store']);
+
