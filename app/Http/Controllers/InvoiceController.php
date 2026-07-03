@@ -17,10 +17,21 @@ class InvoiceController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        //Retornando todos os invoices e passando pelo filtro do resuerces
-        return InvoiceResources::collection(Invoice::all());
+        // //Retornando todos os invoices e passando pelo filtro do resuerces
+        // return InvoiceResources::collection(Invoice::all());
+
+        //($request->query('value'));
+
+        //Instancia o model invoice
+        $invoice = new Invoice();
+
+        //Chamada a função de filtro do invoice e passa a requisição da url
+        $dados = $invoice->filter($request);
+
+        //Retorna os dados filtrados | Com filtro ou sem filtro(Todos os registros)
+        return $dados;
     }
 
     /**
