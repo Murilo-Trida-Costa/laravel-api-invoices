@@ -49,8 +49,8 @@ return [
     | "expires_at" attribute, but first-party sessions are not affected.
     |
     */
-
-    'expiration' => null,
+    //Adicionando o tempo de expiração em minutos do token
+    'expiration' => 1.440,
 
     /*
     |--------------------------------------------------------------------------

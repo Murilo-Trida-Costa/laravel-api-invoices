@@ -49,8 +49,11 @@ Route::post('/login', [AuthController::class, 'login']);
 
 //Rota de teste para ver se o usuário está logado ou não, apartir do token fornecido pelo login
 //Essa rota só permite o acesso ao usuário com um token valido
-Route::get('/test', [TesteController::class, 'index'])->middleware('auth:sanctun'); 
+Route::get('/test', [TesteController::class, 'index'])->middleware('auth:sanctum'); 
 
+
+//Rota para deletar o token
+Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth:sanctum');
 
 //EXEMPLO DE LÓGICA PARA O Route::apiResource
 // use App\Http\Controllers\InvoiceController;
