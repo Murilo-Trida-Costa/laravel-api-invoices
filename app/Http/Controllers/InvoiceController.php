@@ -7,7 +7,9 @@ use App\HttpResponse;
 use App\Models\Invoice;
 use Illuminate\Auth\Events\Validated;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
+
 
 class InvoiceController extends Controller
 {
@@ -39,6 +41,13 @@ class InvoiceController extends Controller
      */
     public function store(Request $request)
     {
+        //Verifica se o usuário tem a permição de realizar essa ação
+        //O user é salvo na memória do servidor apartir do middlware auth:sanctun que adiciona o user na request global
+        //Além de também adicionar as ações daquele token
+        if(!request()->user()->tokenCan('invoice-store')){
+            return $this->error('Não autorizado', 403);
+        }
+
         //Realizando uma validação dos dados recebidos da requisição
         //O Validator, funciona de modo semelhante ao ->validade(), mas permite configurar a saida em caso de erro
         $validator = Validator::make($request->all(), [
